@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlMantenimientoAutomotriz.Views.WelcomePage"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{StaticResource Primary}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,60,24,32" Spacing="16">
+            <Border WidthRequest="100" HeightRequest="100" StrokeShape="RoundRectangle 50"
+                    BackgroundColor="{StaticResource Accent}" HorizontalOptions="Center">
+                <Label Text="A" FontSize="48" FontAttributes="Bold" TextColor="White"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+            <Label Text="Control de" FontSize="28" FontAttributes="Bold" TextColor="White"
+                   HorizontalTextAlignment="Center" />
+            <Label Text="mantenimiento automotriz" FontSize="28" FontAttributes="Bold" TextColor="White"
+                   HorizontalTextAlignment="Center" />
+            <Label Text="Tu celular es la bitácora de tu auto: GPS, vida útil de piezas y consumo de gasolina en un solo lugar."
+                   FontSize="15" TextColor="#C7D3DD" HorizontalTextAlignment="Center" />
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16" Margin="0,16,0,0">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="✓  Seguimiento por GPS y kilometraje" FontSize="15" TextColor="{StaticResource TextPrimary}" />
+                    <Label Text="✓  Alertas de piezas y fluidos" FontSize="15" TextColor="{StaticResource TextPrimary}" />
+                    <Label Text="✓  Consumo de gasolina y aceite" FontSize="15" TextColor="{StaticResource TextPrimary}" />
+                    <Label Text="✓  Respaldo local en el dispositivo" FontSize="15" TextColor="{StaticResource TextPrimary}" />
+                </VerticalStackLayout>
+            </Border>
+            <Button x:Name="CreateAccountButton" Text="Crear cuenta" Clicked="OnCreateAccountClicked"
+                    BackgroundColor="{StaticResource Accent}" TextColor="White" CornerRadius="14" HeightRequest="52" FontAttributes="Bold" />
+            <Button x:Name="LoginButton" Text="Iniciar sesión" Clicked="OnLoginClicked"
+                    BackgroundColor="White" TextColor="{StaticResource TextPrimary}" CornerRadius="14" HeightRequest="52" FontAttributes="Bold" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

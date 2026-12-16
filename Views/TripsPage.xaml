@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlMantenimientoAutomotriz.Views.TripsPage"
+             Title="Recorridos"
+             BackgroundColor="{StaticResource PageBackground}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,24,24,16" Spacing="14">
+            <Label Text="Recorridos" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <Label Text="Seguimiento por GPS en la ciudad" FontSize="14" TextColor="{StaticResource TextMuted}" />
+
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource Primary}" Padding="0" StrokeThickness="0">
+                <VerticalStackLayout Spacing="0">
+                    <WebView x:Name="MapWebView" HeightRequest="220" />
+                    <Grid ColumnDefinitions="*,Auto" Padding="16,12" BackgroundColor="{StaticResource Primary}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Recorrido de hoy" FontSize="13" TextColor="#C7D3DD" />
+                            <Label x:Name="HoyLabel" Text="0 km  •  0 h 00 min" FontSize="19" FontAttributes="Bold" TextColor="White" />
+                        </VerticalStackLayout>
+                        <Label x:Name="GpsLabel" Grid.Column="1" Text="○  GPS detenido" FontSize="13" FontAttributes="Bold"
+                               TextColor="#CBD5E1" VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border x:Name="WeekCard" StrokeShape="RoundRectangle 16" BackgroundColor="White" Stroke="{StaticResource Primary}" StrokeThickness="2" Padding="16">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnWeekCardTapped" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Esta semana" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                        <Label x:Name="SemanaLabel" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Label Text="Corte cada lunes" FontSize="12" TextColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border x:Name="MonthCard" Grid.Column="1" StrokeShape="RoundRectangle 16" BackgroundColor="White" Stroke="{StaticResource BorderColor}" StrokeThickness="1" Padding="16">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnMonthCardTapped" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Este mes" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                        <Label x:Name="MesLabel" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Label Text="Desde el día 1" FontSize="12" TextColor="{StaticResource Success}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border x:Name="MovementCard" StrokeShape="RoundRectangle 16" BackgroundColor="White" Stroke="{StaticResource BorderColor}" Padding="16">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="MovementTitleLabel" Text="Detección de desplazamiento" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <Label x:Name="MovementDetailLabel" Text="Si caminas, no se suma kilometraje." FontSize="13" TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button x:Name="PauseButton" Text="▶  Iniciar seguimiento" Clicked="OnPauseClicked"
+                    BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="14" HeightRequest="52" FontAttributes="Bold" />
+            <Button Text="Finalizar y guardar recorrido" Clicked="OnFinishTripClicked"
+                    BackgroundColor="{StaticResource Accent}" TextColor="White" CornerRadius="14" HeightRequest="52" FontAttributes="Bold" />
+            <Label Text="Pausa el GPS si usas otro transporte para no inflar el kilometraje." FontSize="13"
+                   TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+
+            <Label x:Name="HistoryHeaderLabel" Text="Historial de esta semana" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <CollectionView x:Name="TripsView" SelectionMode="Single" SelectionChanged="OnTripSelected">
+                <CollectionView.EmptyView>
+                    <Label Text="Sin recorridos registrados en este periodo." FontSize="14" TextColor="{StaticResource TextMuted}"
+                           HorizontalTextAlignment="Center" Margin="0,12" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16,12" Margin="0,0,0,10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Fecha, StringFormat='{0:dd MMM yyyy  •  HH:mm}'}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                                    <Label Text="{Binding DuracionMin, StringFormat='{0} min'}" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding Km, StringFormat='{0:0.0} km'}" FontSize="15"
+                                       FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

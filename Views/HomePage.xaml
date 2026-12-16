@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlMantenimientoAutomotriz.Views.HomePage"
+             Title="Inicio"
+             BackgroundColor="{StaticResource PageBackground}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,24,24,16" Spacing="14">
+            <Border x:Name="DemoBanner" IsVisible="False" StrokeShape="RoundRectangle 12" BackgroundColor="#FFF3CD" Padding="12">
+                <Label Text="Cuenta de demostración. Puedes crear tu propia cuenta desde Perfil → Cerrar sesión." FontSize="13" TextColor="#664D03" />
+            </Border>
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout>
+                    <Label x:Name="GreetingLabel" Text="Hola" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <Label x:Name="VehicleLabel" FontSize="14" TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+                <Border x:Name="HealthBadge" Grid.Column="1" StrokeShape="RoundRectangle 14" BackgroundColor="{StaticResource Success}"
+                        Padding="10,6" VerticalOptions="Start">
+                    <Label x:Name="HealthBadgeLabel" Text="Buen estado" FontSize="11" FontAttributes="Bold" TextColor="White" />
+                </Border>
+            </Grid>
+
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Estado general del auto" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                    <Label x:Name="HealthPercentLabel" Text="100%  •  Bueno" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <ProgressBar x:Name="HealthBar" Progress="1.0" ProgressColor="{StaticResource Success}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Recorrido hoy" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                        <Label x:Name="KmHoyLabel" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Label x:Name="GpsStatusLabel" Text="○  GPS detenido" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Consumo" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                        <Label x:Name="ConsumoLabel" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Label x:Name="ConsumoIdealLabel" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label Text="Próximos mantenimientos" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <CollectionView x:Name="PartsView" SelectionMode="Single" SelectionChanged="OnPartSelected">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16,12" Margin="0,0,0,10">
+                            <Grid ColumnDefinitions="10,*,Auto" ColumnSpacing="12">
+                                <BoxView Color="{Binding ColorHex}" CornerRadius="5" WidthRequest="10" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding Nombre}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                                    <Label Text="{Binding KmRestantes, StringFormat='Quedan {0:N0} km de vida útil'}" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="{Binding PorcentajeVidaUtil, StringFormat='{0:0}%'}" FontSize="16"
+                                       FontAttributes="Bold" TextColor="{Binding ColorHex}" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="+ Registrar mantenimiento" Clicked="OnRegisterMaintenanceClicked"
+                    BackgroundColor="{StaticResource Accent}" TextColor="White" CornerRadius="14" HeightRequest="52" FontAttributes="Bold" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

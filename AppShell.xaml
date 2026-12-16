@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ControlMantenimientoAutomotriz.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:ControlMantenimientoAutomotriz.Views"
+    Title="Control de mantenimiento automotriz"
+    FlyoutBehavior="Disabled">
+
+    <ShellContent Title="Cargando" Route="Cargando" ContentTemplate="{DataTemplate local:StartupPage}" />
+    <ShellContent Title="Bienvenida" Route="Bienvenida" ContentTemplate="{DataTemplate local:WelcomePage}" />
+    <TabBar>
+        <ShellContent Title="Inicio" Route="Inicio"
+                      ContentTemplate="{DataTemplate local:HomePage}" />
+        <ShellContent Title="Bitácora" Route="Bitacora"
+                      ContentTemplate="{DataTemplate local:LogbookPage}" />
+        <ShellContent Title="Recorridos" Route="Recorridos"
+                      ContentTemplate="{DataTemplate local:TripsPage}" />
+        <ShellContent Title="Alertas" Route="Alertas"
+                      ContentTemplate="{DataTemplate local:AlertsPage}" />
+        <ShellContent Title="Perfil" Route="Perfil"
+                      ContentTemplate="{DataTemplate local:ProfilePage}" />
+    </TabBar>
+
+</Shell>

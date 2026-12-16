@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlMantenimientoAutomotriz.Views.RegisterPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,48,24,32" Spacing="12">
+            <Label Text="←  Volver" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" Padding="0,4">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+            <Label Text="Crear cuenta" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <Label Text="Paso 1 de 2: tus datos personales. En el siguiente paso registrarás tu vehículo."
+                   FontSize="15" TextColor="{StaticResource TextMuted}" />
+
+            <Label Text="Nombre completo" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Entry x:Name="NameEntry" Placeholder="Nombre y apellidos" />
+
+            <Label Text="Correo electrónico" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Entry x:Name="EmailEntry" Placeholder="correo@ejemplo.com" Keyboard="Email" />
+
+            <Label Text="Identificación personal (CURP / ID)" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Entry x:Name="PersonalIdEntry" Placeholder="Ej. JAPA990101HOC..." />
+
+            <Label Text="Contraseña" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Entry x:Name="PasswordEntry" Placeholder="Mínimo 4 caracteres" IsPassword="True" />
+
+            <Label Text="Confirmar contraseña" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Entry x:Name="ConfirmPasswordEntry" Placeholder="Repite tu contraseña" IsPassword="True" />
+
+            <Button Text="Continuar a datos del auto" Clicked="OnContinueClicked"
+                    BackgroundColor="{StaticResource Accent}" TextColor="White" CornerRadius="14" HeightRequest="52" FontAttributes="Bold"
+                    Margin="0,8,0,0" />
+
+            <Border StrokeShape="RoundRectangle 12" BackgroundColor="{StaticResource PageBackground}" Padding="14">
+                <Label Text="Tu identificación personal protege el historial ante transferencias fraudulentas."
+                       FontSize="12" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

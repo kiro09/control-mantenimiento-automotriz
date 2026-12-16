@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlMantenimientoAutomotriz.Views.RegisterFuelPage"
+             Shell.NavBarIsVisible="False"
+             Title="Registrar gasolina"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,48,24,32" Spacing="14">
+            <Label Text="←  Volver" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+            <Label Text="Carga de gasolina" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <Label Text="Anota lo que marca el tanque antes y después." FontSize="14" TextColor="{StaticResource TextMuted}" />
+            <Label Text="Gasolina antes de cargar" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Picker x:Name="NivelAntesPicker" Title="Nivel antes">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Vacío</x:String>
+                        <x:String>1/4 de tanque</x:String>
+                        <x:String>1/2 tanque</x:String>
+                        <x:String>3/4 de tanque</x:String>
+                        <x:String>Lleno</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            <Label Text="¿Cuánto vas a cargar? (litros)" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Entry x:Name="LitrosEntry" Placeholder="8 litros" Keyboard="Numeric" />
+            <Label Text="Gasolina después de cargar" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Picker x:Name="NivelDespuesPicker" Title="Nivel después">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>1/4 de tanque</x:String>
+                        <x:String>1/2 tanque</x:String>
+                        <x:String>3/4 de tanque</x:String>
+                        <x:String>Lleno</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource PageBackground}" Padding="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Consumo estimado de este periodo" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                    <Label x:Name="EstimadoLabel" Text="Registra la carga para calcularlo" FontSize="18"
+                           FontAttributes="Bold" TextColor="{StaticResource Success}" />
+                    <Label x:Name="IdealLabel" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+            </Border>
+            <Button Text="Guardar carga" Clicked="OnSaveClicked"
+                    BackgroundColor="{StaticResource Accent}" TextColor="White" CornerRadius="14" HeightRequest="52" FontAttributes="Bold" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

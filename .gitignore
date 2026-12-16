@@ -1,0 +1,34 @@
+# Build outputs
+bin/
+obj/
+
+# IDE and temporary files
+.vs/
+.idea/
+*.user
+*.suo
+*.tmp
+.DS_Store
+
+# Local data and credentials
+.env
+.env.*
+!.env.example
+*.db
+*.db3
+*.sqlite
+*.sqlite3
+*.pfx
+*.p12
+*.keystore
+*.jks
+
+# Generated Android packages
+*.apk
+*.aab
+
+# Local editor-extension runtime files
+.github/modernize/.runtime/
+
+# Intentionally excluded project document
+/Anteproyecto.pdf

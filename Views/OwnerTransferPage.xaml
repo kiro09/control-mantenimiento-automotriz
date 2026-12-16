@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlMantenimientoAutomotriz.Views.OwnerTransferPage"
+             Shell.NavBarIsVisible="False"
+             Title="Cambio de propietario"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,48,24,32" Spacing="14">
+            <Label Text="←  Volver" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+            <Label Text="Transferir tu auto" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <Label Text="Transfiere este vehículo y todo su historial de mantenimiento a otra cuenta registrada." FontSize="14" TextColor="{StaticResource TextMuted}" />
+            <Label Text="VIN del vehículo" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Entry x:Name="VinEntry" IsReadOnly="True" />
+            <Label Text="Correo del nuevo dueño" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Entry x:Name="EmailEntry" Placeholder="nuevo@ejemplo.com" Keyboard="Email" />
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="#FFF3F3" Padding="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="⚠  Alerta de precaución" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource Danger}" />
+                    <Label x:Name="WarningLabel" Text="Esta acción transfiere el vehículo, sus piezas y su bitácora al nuevo propietario." FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                    <Label Text="El código de confirmación se genera localmente para validar la transferencia." FontSize="13" TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="Código de confirmación" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
+                <Entry x:Name="Code1" MaxLength="1" Keyboard="Numeric" FontSize="22" FontAttributes="Bold" HorizontalTextAlignment="Center" BackgroundColor="{StaticResource PageBackground}" />
+                <Entry x:Name="Code2" Grid.Column="1" MaxLength="1" Keyboard="Numeric" FontSize="22" FontAttributes="Bold" HorizontalTextAlignment="Center" BackgroundColor="{StaticResource PageBackground}" />
+                <Entry x:Name="Code3" Grid.Column="2" MaxLength="1" Keyboard="Numeric" FontSize="22" FontAttributes="Bold" HorizontalTextAlignment="Center" BackgroundColor="{StaticResource PageBackground}" />
+                <Entry x:Name="Code4" Grid.Column="3" MaxLength="1" Keyboard="Numeric" FontSize="22" FontAttributes="Bold" HorizontalTextAlignment="Center" BackgroundColor="{StaticResource PageBackground}" />
+            </Grid>
+            <Button Text="Generar código de confirmación" Clicked="OnSendCodeClicked"
+                    BackgroundColor="White" TextColor="{StaticResource TextPrimary}" CornerRadius="14" HeightRequest="52" FontAttributes="Bold" />
+            <Button Text="Aceptar y transferir" Clicked="OnTransferClicked"
+                    BackgroundColor="{StaticResource Accent}" TextColor="White" CornerRadius="14" HeightRequest="52" FontAttributes="Bold" />
+            <Label Text="El nuevo dueño debe tener una cuenta creada en el dispositivo." FontSize="13"
+                   TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
