@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlMantenimientoAutomotriz.Views.SettingsPage"
+             Title="Ajustes"
+             BackgroundColor="{StaticResource PageBackground}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,24,24,16" Spacing="14">
+            <Label Text="Ajustes" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <Label Text="Copias de seguridad" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Cada 24 horas" FontSize="15" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <RadioButton x:Name="Backup24h" GroupName="Backup" IsChecked="True" CheckedChanged="OnBackupFrequencyChanged" Grid.Column="1" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Cada 7 días" FontSize="15" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <RadioButton x:Name="Backup7d" GroupName="Backup" CheckedChanged="OnBackupFrequencyChanged" Grid.Column="1" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Cada mes" FontSize="15" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <RadioButton x:Name="BackupMes" GroupName="Backup" CheckedChanged="OnBackupFrequencyChanged" Grid.Column="1" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+            <Label x:Name="LastBackupLabel" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Button Text="Hacer copia de seguridad ahora" Clicked="OnBackupNowClicked"
+                    BackgroundColor="{StaticResource Accent}" TextColor="White" CornerRadius="14" HeightRequest="52" FontAttributes="Bold" />
+            <Button Text="Restaurar copia local" Clicked="OnRestoreBackupClicked"
+                    BackgroundColor="White" TextColor="{StaticResource TextPrimary}" CornerRadius="14" HeightRequest="48" />
+            <Label Text="Las copias se guardan localmente en este dispositivo." FontSize="12" TextColor="{StaticResource TextMuted}" />
+
+            <Label Text="Calibración de kilometraje" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Frecuencia de recordatorio" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                    <Picker x:Name="CalibrationFrequencyPicker" SelectedIndexChanged="OnCalibrationFrequencyChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Cada mes</x:String>
+                                <x:String>Cada 6 meses</x:String>
+                                <x:String>Cada año</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <Label Text="Ingresa el kilometraje del tablero" FontSize="14" TextColor="{StaticResource TextPrimary}" />
+                    <Entry x:Name="KmTableroEntry" Placeholder="Kilometraje del tablero" Keyboard="Numeric" />
+                    <Button Text="Calibrar" Clicked="OnCalibrateClicked"
+                            BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="14" HeightRequest="48" />
+                    <Label x:Name="CalibrationLabel" Text="Próxima calibración: dentro de 1 mes" FontSize="13" TextColor="{StaticResource Primary}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Seguimiento GPS" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Seguimiento GPS activo" FontSize="15" TextColor="{StaticResource TextPrimary}" />
+                        <Label Text="Apágalo si usas otro transporte" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                    <Switch x:Name="GpsSwitch" IsToggled="False" Toggled="OnGpsToggled" Grid.Column="1" />
+                </Grid>
+            </Border>
+
+            <Label Text="Notificaciones de mantenimiento" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Alertas de desgaste y consumo" FontSize="15" TextColor="{StaticResource TextPrimary}" />
+                        <Label Text="Notificar cuando una pieza requiera cambio" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                    <Switch x:Name="NotificationsSwitch" IsToggled="True" Toggled="OnNotificationsToggled" Grid.Column="1" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

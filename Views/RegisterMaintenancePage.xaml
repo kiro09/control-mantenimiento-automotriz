@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlMantenimientoAutomotriz.Views.RegisterMaintenancePage"
+             Shell.NavBarIsVisible="False"
+             Title="Registrar mantenimiento"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,48,24,32" Spacing="14">
+            <Label Text="←  Volver" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" Padding="0,4">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+            <Label Text="Registrar mantenimiento" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <Label Text="¿Qué se cambió o se revisó?" FontSize="16" TextColor="{StaticResource TextMuted}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button x:Name="PiezaButton" Text="Pieza" Clicked="OnCategoryClicked" CommandParameter="Pieza"
+                        BackgroundColor="{StaticResource Primary}" TextColor="White"
+                        CornerRadius="12" HeightRequest="44" FontAttributes="Bold" />
+                <Button x:Name="FluidoButton" Grid.Column="1" Text="Fluido" Clicked="OnCategoryClicked" CommandParameter="Fluido"
+                        BackgroundColor="{StaticResource PageBackground}" TextColor="{StaticResource TextPrimary}"
+                        CornerRadius="12" HeightRequest="44" FontAttributes="Bold" />
+            </Grid>
+
+            <Label x:Name="TipoLabel" Text="Selecciona la pieza" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource BorderColor}" BackgroundColor="White" Padding="8,2">
+                <Picker x:Name="TipoPicker" Title="Selecciona una opción" />
+            </Border>
+
+            <Label Text="Fecha" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <DatePicker x:Name="FechaPicker" />
+
+            <Label Text="Kilometraje (último registrado)" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Entry x:Name="KmEntry" Placeholder="Kilometraje actual" Keyboard="Numeric" />
+
+            <Label Text="Costo (opcional)" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Entry x:Name="CostoEntry" Placeholder="$450.00" Keyboard="Numeric" />
+
+            <Label Text="Taller / notas" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Entry x:Name="TallerEntry" Placeholder="Taller López" />
+
+            <Button Text="Guardar en bitácora" Clicked="OnSaveClicked"
+                    BackgroundColor="{StaticResource Accent}" TextColor="White" CornerRadius="14" HeightRequest="52" FontAttributes="Bold" />
+            <Label Text="Al guardarlo, la vida útil de la pieza o fluido se reinicia." FontSize="13"
+                   TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

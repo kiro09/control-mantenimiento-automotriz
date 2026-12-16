@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlMantenimientoAutomotriz.Views.ProfilePage"
+             Title="Perfil"
+             BackgroundColor="{StaticResource PageBackground}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,24,24,16" Spacing="14">
+            <Label Text="Perfil" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                <Grid ColumnDefinitions="52,*" ColumnSpacing="12">
+                    <Border StrokeShape="RoundRectangle 26" BackgroundColor="{StaticResource Primary}" WidthRequest="52" HeightRequest="52">
+                        <Label x:Name="InitialsLabel" Text="U" FontSize="18" FontAttributes="Bold" TextColor="White"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label x:Name="FullNameLabel" Text="Usuario" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Label x:Name="EmailLabel" Text="correo@ejemplo.com" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Label Text="Mi vehículo" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="VehicleLabel" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <Label x:Name="VinLabel" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                    <HorizontalStackLayout Spacing="16" Margin="0,4,0,0">
+                        <Label Text="Editar  →" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Primary}">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnEditVehicleTapped" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label x:Name="SwitchVehicleLabel" IsVisible="False" Text="Cambiar auto activo  ⇄" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Accent}">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnSwitchVehicleTapped" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Agregar otro vehículo" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <Label Text="Registrar un auto adicional en tu cuenta" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAddVehicleTapped" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Copia de seguridad y ajustes" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <Label Text="Respaldar, restaurar, calibrar km y alertas" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackupTapped" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Cambio de propietario" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <Label Text="Transferir auto a otro dueño" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnOwnerTransferTapped" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Ayuda y soporte" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <Label Text="Apelar suspensión de cuenta" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Cerrar sesión" Clicked="OnLogoutClicked"
+                    BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="14" HeightRequest="52" FontAttributes="Bold" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

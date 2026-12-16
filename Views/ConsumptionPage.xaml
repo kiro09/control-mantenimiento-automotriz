@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlMantenimientoAutomotriz.Views.ConsumptionPage"
+             Title="Consumo"
+             BackgroundColor="{StaticResource PageBackground}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,24,24,16" Spacing="14">
+            <Label Text="Consumo" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <Label Text="Gasolina, aceite y anticongelante" FontSize="14" TextColor="{StaticResource TextMuted}" />
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Último rendimiento calculable (tanque lleno)" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                    <Label x:Name="GasolinaLabel" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <Label x:Name="GasolinaIdealLabel" FontSize="13" TextColor="{StaticResource Success}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Aceite de motor" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <Label x:Name="OilStatusLabel" Text="Sin datos de mantenimiento" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Anticongelante" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <Label x:Name="CoolantStatusLabel" Text="Sin datos de mantenimiento" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Recomendaciones para gasolina" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <Label x:Name="CausasLabel" FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                </VerticalStackLayout>
+            </Border>
+            <Button Text="Registrar carga de gasolina" Clicked="OnRegisterFuelClicked"
+                    BackgroundColor="{StaticResource Accent}" TextColor="White" CornerRadius="14" HeightRequest="52" FontAttributes="Bold" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

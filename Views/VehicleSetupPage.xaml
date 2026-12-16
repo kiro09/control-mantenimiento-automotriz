@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlMantenimientoAutomotriz.Views.VehicleSetupPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,48,24,32" Spacing="14">
+            <Label Text="←  Volver" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" Padding="0,4">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+            <Label x:Name="TitleLabel" Text="Da de alta tu auto" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <Label Text="Buscaremos los valores promedio de consumo de gasolina, aceite y anticongelante para tu modelo."
+                   FontSize="15" TextColor="{StaticResource TextMuted}" />
+
+            <Label Text="Marca" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource BorderColor}" BackgroundColor="White" Padding="8,2">
+                <Picker x:Name="MarcaPicker" Title="Selecciona una marca" SelectedIndexChanged="OnMarcaChanged" />
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Modelo" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                    <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource BorderColor}" BackgroundColor="White" Padding="8,2">
+                        <Picker x:Name="ModeloPicker" Title="Modelo" IsEnabled="False" SelectedIndexChanged="OnModeloChanged" />
+                    </Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                    <Label Text="Año" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                    <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource BorderColor}" BackgroundColor="White" Padding="8,2">
+                        <Picker x:Name="AnioPicker" Title="Año" IsEnabled="False" />
+                    </Border>
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="VIN (17 caracteres)" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Entry x:Name="VinEntry" Placeholder="Ej. 3N1CN7AP5NL123456" MaxLength="17" Focused="OnFieldFocused" />
+
+            <Label Text="Kilometraje actual" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            <Entry x:Name="KmEntry" Placeholder="Ej. 48250" Keyboard="Numeric" Focused="OnFieldFocused" />
+
+            <Button Text="Guardar vehículo" Clicked="OnSaveClicked"
+                    BackgroundColor="{StaticResource Accent}" TextColor="White" CornerRadius="14" HeightRequest="52" FontAttributes="Bold" />
+            <Label Text="Puedes agregar otro auto después desde Perfil." FontSize="13"
+                   TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

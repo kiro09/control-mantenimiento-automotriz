@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlMantenimientoAutomotriz.Views.LogbookPage"
+             Title="Bitácora"
+             BackgroundColor="{StaticResource PageBackground}">
+    <Grid RowDefinitions="Auto,*" Padding="24,24,24,16" RowSpacing="12">
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Bitácora" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+            <Label Text="Todo el historial de tu auto" FontSize="14" TextColor="{StaticResource TextMuted}" />
+            <Grid ColumnDefinitions="0.85*,1.3*,1*" ColumnSpacing="8">
+                <Button x:Name="AllButton" Text="Todos" Clicked="OnFilterClicked" CommandParameter="Todos"
+                        BackgroundColor="{StaticResource Primary}" TextColor="White"
+                        CornerRadius="18" HeightRequest="40" MinimumHeightRequest="40" Padding="8,4" FontSize="13" FontAttributes="Bold" />
+                <Button x:Name="MaintenanceButton" Grid.Column="1" Text="Mantenimiento" Clicked="OnFilterClicked" CommandParameter="Mantenimiento"
+                        BackgroundColor="White" TextColor="{StaticResource TextPrimary}"
+                        CornerRadius="18" HeightRequest="40" MinimumHeightRequest="40" Padding="8,4" FontSize="13" FontAttributes="Bold" />
+                <Button x:Name="FuelButton" Grid.Column="2" Text="Gasolina" Clicked="OnFilterClicked" CommandParameter="Gasolina"
+                        BackgroundColor="White" TextColor="{StaticResource TextPrimary}"
+                        CornerRadius="18" HeightRequest="40" MinimumHeightRequest="40" Padding="8,4" FontSize="13" FontAttributes="Bold" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" RowDefinitions="*,Auto,Auto" RowSpacing="10">
+            <CollectionView x:Name="RecordsView" SelectionMode="Single" SelectionChanged="OnRecordSelected">
+                <CollectionView.EmptyView>
+                    <Label Text="No hay registros en esta categoría todavía." FontSize="14" TextColor="{StaticResource TextMuted}"
+                           HorizontalTextAlignment="Center" VerticalOptions="Center" Margin="0,24" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16,12" Margin="0,0,0,10">
+                            <Grid ColumnDefinitions="10,*,Auto" ColumnSpacing="12">
+                                <BoxView Color="{Binding BarColor}" CornerRadius="5" WidthRequest="10" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding Titulo}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                                    <Label Text="{Binding Fecha, StringFormat='{0:dd MMM yyyy}  •  {0:HH:mm}'}" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                                    <Label Text="{Binding Subtitulo}" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="{Binding Derecha}" FontSize="13"
+                                       FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Grid.Row="1" Text="Cada registro actualiza la vida útil de la pieza" FontSize="13"
+                   TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+            <Button Grid.Row="2" Text="+ Nuevo registro" Clicked="OnNewRecordClicked"
+                    BackgroundColor="{StaticResource Accent}" TextColor="White" CornerRadius="14" HeightRequest="52" FontAttributes="Bold" />
+        </Grid>
+    </Grid>
+</ContentPage>
